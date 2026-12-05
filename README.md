@@ -1,0 +1,1 @@
+Projekt obejmuje stworzenie w C++ (przy pomocy SFML) prostej gry wzorowanej na "Space Invaders". Struktura projektu oparta jest o klasy i obiekty. Podstawowe założenia/zasady: Hermetyzacja / Enkapsulacja, Dynamiczna obsługa obiektów, Niezależność i testowalność klas, Rozszerzalność i czytelność, Modułowość i paradygmaty OOP.
