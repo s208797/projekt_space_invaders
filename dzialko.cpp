@@ -1,7 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include "dzialko.h"
 
-
 dzialko::dzialko(float sx, float sy, float sszerokosc, float svx, float swysokosc, sf::Color skolor) {
     x = sx;
     y = sy;
@@ -38,8 +37,8 @@ void dzialko::ograniczRuch(float width) {
 void dzialko::draw(sf::RenderTarget& target) {
     target.draw(shape);
 }
+
 void dzialko::setPosition(const sf::Vector2f& pos) {
-    
     x = pos.x;
     y = pos.y;
     shape.setPosition(pos);

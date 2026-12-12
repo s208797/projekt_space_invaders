@@ -1,22 +1,23 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "dzialko.h"
 
 class pocisk {
 private:
     float x;
     float y;
-    float vx;
     float vy;
     float r;
+    bool aktywny;
     sf::CircleShape shape;
 
 public:
-    pocisk(float sx, float sy, float svy, float sr);
+    pocisk(float sx, float sy, float svy, float sr, sf::Color skolor);
     void przesun();
     void draw(sf::RenderTarget& target);
     void reset(const sf::Vector2f& pos, const sf::Vector2f& vel);
+    void dezaktywuj() { aktywny = false; }
 
+    bool czyAktywny() const { return aktywny; }
     float getX() const { return x; }
     float getY() const { return y; }
     float getVy() const { return vy; }
