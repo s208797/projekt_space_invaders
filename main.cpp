@@ -3,6 +3,7 @@
 #include <optional>
 #include <cstdlib>
 #include <ctime>
+#include <string>
 #include "menu.h"
 #include "game.h"
 #include "gamestate.h"
@@ -11,7 +12,7 @@
 enum class AppState {
     Menu,
     Playing,
-    Scores,
+    GameOver,
     Exiting
 };
 
@@ -24,6 +25,27 @@ int main() {
     if (!Invader::zaladujTekstury()) {
         std::cout << "Blad ladowania invaderow.\n";
     }
+
+    sf::Font font;
+    if (!font.openFromFile("arial.ttf")) {
+        if (!font.openFromFile("C:/Windows/Fonts/arial.ttf")) {
+            std::cout << "Blad wczytywania czcionki\n";
+        }
+    }
+    
+    sf::Text gameOverText(font);
+    gameOverText.setString("GAME OVER");
+    gameOverText.setCharacterSize(52);
+    gameOverText.setFillColor(sf::Color::Red);
+    gameOverText.setStyle(sf::Text::Bold);
+    gameOverText.setPosition({235.f, 190.f});
+
+    sf::Text scoreText(font);
+    scoreText.setCharacterSize(30);
+    scoreText.setFillColor(sf::Color::White);
+    scoreText.setPosition({285.f, 275.f});
+
+
 
     Menu menu(static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y));
     Game game;
@@ -66,10 +88,6 @@ int main() {
                             }
                         }
                         else if (selected == 2) {
-                            std::cout << "Najlepsze wyniki..." << std::endl;
-                            currentState = AppState::Scores;
-                        }
-                        else if (selected == 3) {
                             std::cout << "Koniec gry..." << std::endl;
                             currentState = AppState::Exiting;
                         }
@@ -87,20 +105,24 @@ int main() {
                         }
                     }
                 }
-                else if (currentState == AppState::Scores) {
+                else if (currentState == AppState::GameOver) {
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
+                        game = Game();
                         currentState = AppState::Menu;
                     }
                 }
+
             }
         }
 
         if (currentState == AppState::Playing) {
             game.update(dt);
             if (game.isGameOver()) {
-                std::cout << "KONIEC GRY! Wynik: " << game.getWynik() << ". Powrot do menu.\n";
-                game = Game();
-                currentState = AppState::Menu;
+                int ostatniWynik = game.getWynik();
+                std::cout << "KONIEC GRY! Wynik: " << ostatniWynik << ".\n";
+                scoreText.setString("Twoj wynik: " + std::to_string(ostatniWynik));
+                currentState = AppState::GameOver;
+
             }
         }
         else if (currentState == AppState::Exiting) {
@@ -114,6 +136,10 @@ int main() {
         }
         else if (currentState == AppState::Playing) {
             game.render(window);
+        }
+        else if (currentState == AppState::GameOver) {
+            window.draw(gameOverText);
+            window.draw(scoreText);
         }
 
         window.display();

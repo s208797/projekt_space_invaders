@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#define MAX_LICZBA_POZIOMOW 4
+#define MAX_LICZBA_POZIOMOW 3
 
 class Menu {
 private:
