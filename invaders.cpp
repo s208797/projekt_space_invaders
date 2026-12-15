@@ -1,6 +1,5 @@
 #include <SFML/Graphics.hpp>
 #include <array>
-#include <string>
 #include "invaders.h"
 
 std::array<sf::Texture, 3> Invader::m_texture;

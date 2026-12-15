@@ -1,9 +1,6 @@
 #include <SFML/Graphics.hpp>
-#include <cmath>
 #include <cstdlib>
 #include <iostream>
-#include <optional>
-#include <array>
 #include <vector>
 #include "game.h"
 #include "gamestate.h"
