@@ -21,16 +21,17 @@ Prosta gra zręcznościowa typu Space Invaders napisana w języku C++ z wykorzys
 * `Esc` - Powrót do menu głównego 
 
 ## Struktura projektu
-* `main.cpp` - uruchamianie gry.
-* `aplikacja.cpp` / `aplikacja.h` – okno `sf::RenderWindow`, obsługa zdarzeń i stanów (`AppState`).
-* `game.h` / `game.cpp` – główna logika rozgrywki (`Game`), zarządzanie falą wrogów, kolizjami i punktacją.
-* `menu.h` / `menu.cpp` – obsługa menu wyboru (`Menu`).
-* `dzialko.h` / `dzialko.cpp` – klasa reprezentująca działko gracza (`dzialko`).
-* `pocisk.h` / `pocisk.cpp` – obsługa pocisków gracza i przeciwników (`pocisk`).
-* `invaders.h` / `invaders.cpp` – klasa przeciwnika (`Invader`).
-* `gamestate.h` / `gamestate.cpp` – serializacja i deserializacja stanu gry do pliku tekstowego (`GameState`, `InvaderData`).
-* `testy.cpp` – testy jednostkowe klas `dzialko`, `pocisk`, `Invader` oraz `GameState`.
-
+* `main.cpp` – punkt wejścia programu: inicjalizacja generatora losowego i uruchomienie `Aplikacja`.
+* `aplikacja.h` / `aplikacja.cpp` – okno `sf::RenderWindow`, pętla główna, obsługa zdarzeń i stanów (`AppState`).
+* `game.h` / `game.cpp` – logika rozgrywki (`Game`): działko, pociski, kolizje, punktacja i życia.
+* `flota.h` / `flota.cpp` – fala przeciwników (`Flota`): tworzenie, ruch, wybór strzelającego i wykrywanie trafień.
+* `invaders.h` / `invaders.cpp` – pojedynczy przeciwnik (`Invader`).
+* `menu.h` / `menu.cpp` – menu wyboru (`Menu`).
+* `dzialko.h` / `dzialko.cpp` – działko gracza (`dzialko`).
+* `pocisk.h` / `pocisk.cpp` – pociski gracza i przeciwników (`pocisk`).
+* `gamestate.h` / `gamestate.cpp` – zapis i odczyt stanu gry (`GameState`, `InvaderData`).
+* `testy.cpp` – testy jednostkowe klas `dzialko`, `pocisk`, `Invader`, `Flota` i `GameState`.
+* 
 ## Wymagania i zasoby
 
 * Kompilator obsługujący C++.
@@ -40,6 +41,7 @@ Prosta gra zręcznościowa typu Space Invaders napisana w języku C++ z wykorzys
   * tekstury przeciwników: `invader1.png`, `invader2.png`, `invader3.png`.
 
 ## Kompilacja i uruchomienie
- * Konieczne jest odpowiednie uruchomienie gry/testów np. (dla pliku tasks.json o analogicznej strukturze):
- * gra - run task - build game, nastepnie w terminalu .\sfml-app.exe
- * testy - run task - build tests, następnie w terminalu .\testy.exe
+Ścieżki do kompilatora i SFML w `tasks.json` należy dostosować do własnego komputera. Plik powinien znajdować się w folderze `.vscode`.
+
+* Gra: Terminal → Run Task → `build-game`, następnie `.\sfml-app.exe`
+* Testy: Terminal → Run Task → `build-tests`, następnie `.\testy.exe`
