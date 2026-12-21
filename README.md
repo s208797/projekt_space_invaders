@@ -31,7 +31,7 @@ Prosta gra zręcznościowa typu Space Invaders napisana w języku C++ z wykorzys
 * `pocisk.h` / `pocisk.cpp` – pociski gracza i przeciwników (`pocisk`).
 * `gamestate.h` / `gamestate.cpp` – zapis i odczyt stanu gry (`GameState`, `InvaderData`).
 * `testy.cpp` – testy jednostkowe klas `dzialko`, `pocisk`, `Invader`, `Flota` i `GameState`.
-* 
+  
 ## Wymagania i zasoby
 
 * Kompilator obsługujący C++.
