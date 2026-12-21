@@ -1,7 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include <vector>
-#include "invaders.h"
+#include "flota.h"
 #include "pocisk.h"
 #include "dzialko.h"
 #include "gamestate.h"
@@ -11,14 +11,12 @@ private:
     dzialko m_dzialko;
     pocisk m_pocisk;
     pocisk m_pociskWroga;
-    std::vector<Invader> m_invaders;
+    Flota m_flota;
 
-    int m_kierunek = 1;
     int m_wynik = 0;
     int m_zycia = 3;
-    int m_licznikStrzalu = 0;
 
-    void stworzInvadery();
+    void nowaFala();
 
 public:
     Game();

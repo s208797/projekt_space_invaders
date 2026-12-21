@@ -5,6 +5,7 @@
 #include "pocisk.h"
 #include "invaders.h"
 #include "gamestate.h"
+#include "flota.h"
 
 int main() {
     dzialko d(400.f, 550.f, 40.f, 10.f, 20.f, sf::Color::Green);
@@ -73,6 +74,16 @@ int main() {
     assert(p2.czyAktywny());
     assert(wrogowie2.size() == 1);
     assert(wrogowie2[0].getHp() == 3);
+
+    Flota flota;
+    assert(flota.liczbaZywych() == 32);
+    float x0 = flota.getInvaders()[0].getPosition().x;
+    flota.przesun(800.f);
+    assert(flota.getInvaders()[0].getPosition().x == x0 + 1.f);
+    assert(!flota.czyDotarlaDo(500.f));
+    int punkty = 0;
+    assert(flota.kolizja(flota.getInvaders()[0].getGlobalBounds(), punkty));
+    assert(punkty == 0);  // pierwszy rzad ma 3 HP
 
     std::cout << "Wszystkie testy OK!\n";
     return 0;

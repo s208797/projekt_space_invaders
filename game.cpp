@@ -5,33 +5,16 @@
 #include "game.h"
 #include "gamestate.h"
 
+
 const float WIDTH = 800.0f;
 const float HEIGHT = 600.0f;
-const int ILOSC_KOLUMN = 8;
-const int ILOSC_WIERSZY = 4;
-
 Game::Game()
     : m_dzialko(400.f, 550.f, 20.f, 8.f, 40.f, sf::Color::Green),
       m_pocisk(0.f, 0.f, -10.f, 4.f, sf::Color::Yellow),
-      m_pociskWroga(0.f, 0.f, 5.f, 5.f, sf::Color::Red) {
+      m_pociskWroga(0.f, 0.f, 5.f, 5.f, sf::Color::Red) {}
 
-    stworzInvadery();
-}
-
-void Game::stworzInvadery() {
-    m_invaders.clear();
-    m_invaders.reserve(ILOSC_KOLUMN * ILOSC_WIERSZY);
-
-    for (int w = 0; w < ILOSC_WIERSZY; w++) {
-        int L = (w < 1) ? 3 : (w < 3) ? 2 : 1;
-
-        for (int k = 0; k < ILOSC_KOLUMN; k++) {
-            float posX = 100.f + k * (INVADER_W + 20.f);
-            float posY = w * (INVADER_H + 10.f) + 50.f;
-            m_invaders.emplace_back(sf::Vector2f(posX, posY), sf::Vector2f(INVADER_W, INVADER_H), L);
-        }
-    }
-    m_kierunek = 1;
+void Game::nowaFala() {
+    m_flota.stworz();
     m_pocisk.dezaktywuj();
     m_pociskWroga.dezaktywuj();
 }
@@ -62,65 +45,19 @@ void Game::update(sf::Time dt) {
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)) {
         GameState gs1;
-        gs1.capture(m_dzialko, m_pocisk, m_invaders, m_wynik, m_zycia, m_kierunek);
+        gs1.capture(m_dzialko, m_pocisk, m_flota.getInvaders(), m_wynik, m_zycia, m_flota.getKierunek());
         gs1.print();
     }
 
 
-    int zywe = 0;
-    for (const auto& invader : m_invaders) {
-        if (!invader.isDestroyed()) {
-            zywe++;
-        }
-    }
-
-    if (zywe == 0) {
-        stworzInvadery();
+    if (m_flota.liczbaZywych() == 0) {
+        nowaFala();
         return;
     }
 
-
-    float v = m_kierunek * (1.f + (ILOSC_KOLUMN * ILOSC_WIERSZY - zywe) * 0.1f);
-
-    bool uderzylWSciane = false;
-    for (const auto& invader : m_invaders) {
-        if (invader.isDestroyed()) {
-            continue;
-        }
-        sf::FloatRect b = invader.getGlobalBounds();
-        if (b.position.x + v < 0.f || b.position.x + b.size.x + v > WIDTH) {
-            uderzylWSciane = true;
-        }
-    }
-
-    if (uderzylWSciane) {
-        m_kierunek = -m_kierunek;
-        for (auto& invader : m_invaders) {
-            invader.move({0.f, 20.f});
-        }
-    } else {
-        for (auto& invader : m_invaders) {
-            invader.move({v, 0.f});
-        }
-    }
-
-
-    m_licznikStrzalu++;
-    if (m_licznikStrzalu >= 60 && !m_pociskWroga.czyAktywny()) {
-        int los = std::rand() % zywe;
-        for (const auto& invader : m_invaders) {
-            if (invader.isDestroyed()) {
-                continue;
-            }
-            if (los == 0) {
-                sf::FloatRect b = invader.getGlobalBounds();
-                m_pociskWroga.reset({b.position.x + b.size.x / 2.f, b.position.y + b.size.y},
-                                    {0.f, m_pociskWroga.getVy()});
-                break;
-            }
-            los--;
-        }
-        m_licznikStrzalu = 0;
+    m_flota.przesun(WIDTH);
+    if (const auto start = m_flota.strzal(m_pociskWroga.czyAktywny())) {
+        m_pociskWroga.reset(*start, {0.f, m_pociskWroga.getVy()});
     }
 
     m_pociskWroga.przesun();
@@ -129,21 +66,8 @@ void Game::update(sf::Time dt) {
     }
 
 
-    if (m_pocisk.czyAktywny()) {
-        for (auto& invader : m_invaders) {
-            if (invader.isDestroyed()) {
-                continue;
-            }
-
-            if (m_pocisk.getBounds().findIntersection(invader.getGlobalBounds())) {
-                invader.trafienie();
-                if (invader.isDestroyed()) {
-                    m_wynik += 10;
-                }
-                m_pocisk.dezaktywuj();
-                break;
-            }
-        }
+    if (m_pocisk.czyAktywny() && m_flota.kolizja(m_pocisk.getBounds(), m_wynik)) {
+        m_pocisk.dezaktywuj();
     }
     if (m_pociskWroga.czyAktywny() &&
         m_pociskWroga.getBounds().findIntersection(m_dzialko.getBounds())) {
@@ -159,16 +83,7 @@ bool Game::isGameOver() const {
     }
 
     float gornaKrawedz = m_dzialko.getY() - m_dzialko.getWysokosc() / 2.f;
-    for (const auto& invader : m_invaders) {
-        if (invader.isDestroyed()) {
-            continue;
-        }
-        sf::FloatRect b = invader.getGlobalBounds();
-        if (b.position.y + b.size.y >= gornaKrawedz) {
-            return true;
-        }
-    }
-    return false;
+    return m_flota.czyDotarlaDo(gornaKrawedz);
 }
 
 void Game::render(sf::RenderTarget& target) {
@@ -176,20 +91,18 @@ void Game::render(sf::RenderTarget& target) {
     m_pocisk.draw(target);
     m_pociskWroga.draw(target);
 
-    for (const auto& invader : m_invaders) {
-        invader.draw(target);
-    }
+    m_flota.draw(target);
 }
 
 bool Game::loadGame(const std::string& filename) {
     GameState state;
     if (state.loadFromFile(filename)) {
-        state.apply(m_dzialko, m_pocisk, m_invaders);
+        std::vector<Invader> invaders;
+        state.apply(m_dzialko, m_pocisk, invaders);
+        m_flota.ustaw(std::move(invaders), state.getKierunek());
         m_wynik = state.getWynik();
         m_zycia = state.getZycia();
-        m_kierunek = state.getKierunek();
         m_pociskWroga.dezaktywuj();
-        m_licznikStrzalu = 0;
         return true;
     }
     return false;
@@ -197,6 +110,6 @@ bool Game::loadGame(const std::string& filename) {
 
 bool Game::saveGame(const std::string& filename) {
     GameState state;
-    state.capture(m_dzialko, m_pocisk, m_invaders, m_wynik, m_zycia, m_kierunek);
+    state.capture(m_dzialko, m_pocisk, m_flota.getInvaders(), m_wynik, m_zycia, m_flota.getKierunek());
     return state.saveToFile(filename);
 }
