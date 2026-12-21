@@ -21,8 +21,8 @@ Prosta gra zręcznościowa typu Space Invaders napisana w języku C++ z wykorzys
 * `Esc` - Powrót do menu głównego 
 
 ## Struktura projektu
-
-* `main.cpp` – punkt wejścia aplikacji, okno `sf::RenderWindow`, obsługa zdarzeń i stanów (`AppState`).
+* `main.cpp` - uruchamianie gry.
+* `aplikacja.cpp` / `aplikacja.h` – okno `sf::RenderWindow`, obsługa zdarzeń i stanów (`AppState`).
 * `game.h` / `game.cpp` – główna logika rozgrywki (`Game`), zarządzanie falą wrogów, kolizjami i punktacją.
 * `menu.h` / `menu.cpp` – obsługa menu wyboru (`Menu`).
 * `dzialko.h` / `dzialko.cpp` – klasa reprezentująca działko gracza (`dzialko`).
