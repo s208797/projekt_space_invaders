@@ -2,6 +2,14 @@
 
 Prosta gra zręcznościowa typu Space Invaders napisana w języku C++ z wykorzystaniem biblioteki SFML 3.1.0.
 
+# Zrzuty ekranu z gry
+
+ <img width="399" height="309" alt="menu" src="https://github.com/user-attachments/assets/9daebac2-2382-4ee0-bfa0-159d2b2c0d9c" />  
+ 
+ <img width="394" height="324" alt="gra" src="https://github.com/user-attachments/assets/6ae827db-d68f-4fac-ba30-948549d6cdbe" />   
+ 
+ <img width="398" height="307" alt="gameover" src="https://github.com/user-attachments/assets/5cce8754-07e1-44bc-a9be-d6e79e036663" />
+
 ## Funkcjonalności
 
 * Menu: nawigacja strzałkami (Góra / Dół) oraz zatwierdzanie klawiszem Enter (Nowa gra, Wczytaj grę, Wyjście).
